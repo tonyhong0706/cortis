@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORTIS Face Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="回到首頁">
+        <span>CORTIS</span>
+        <small>FACE QUIZ</small>
+      </button>
+      <div class="scoreboard" aria-live="polite">
+        <span>SCORE</span>
+        <strong id="score">000</strong>
+      </div>
+    </header>
+
+    <section class="quiz-card" id="quizCard">
+      <div class="progress-row">
+        <div>
+          <span class="eyebrow">WHO IS THIS?</span>
+          <h1 id="questionTitle">找出照片中的成員</h1>
+        </div>
+        <div class="counter"><b id="currentIndex">01</b><span>/ 05</span></div>
+      </div>
+
+      <div class="progress-track"><div id="progressBar"></div></div>
+
+      <div class="game-grid">
+        <figure class="photo-frame">
+          <div class="photo-index" id="photoIndex">01</div>
+          <img id="memberPhoto" src="assets/members/Martin.png" alt="CORTIS 成員照片">
+          <figcaption>ONE PHOTO / ONE MEMBER</figcaption>
+        </figure>
+
+        <div class="answer-panel">
+          <p class="choose-label">CHOOSE ONE</p>
+          <div class="options" id="options"></div>
+          <button class="next-button" id="nextButton" disabled>
+            <span id="nextLabel">AUTOMATIC NEXT</span>
+            <b>→</b>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-card hidden" id="resultCard">
+      <div class="result-mark" id="resultMark">A</div>
+      <p class="eyebrow">FINAL SCORE</p>
+      <h2><span id="finalScore">0</span><small>/ 5</small></h2>
+      <p id="resultMessage">你對 CORTIS 很熟悉！</p>
+      <button class="restart-button" id="restartButton">再玩一次 <b>↻</b></button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
